@@ -1,0 +1,157 @@
+name: Translate game to Persian
+
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Ignore the cache and retranslate everything"
+        type: boolean
+        default: false
+      retry_failed:
+        description: "Also retry strings that failed before"
+        type: boolean
+        default: false
+      only_failed:
+        description: "Retry ONLY strings that failed before"
+        type: boolean
+        default: false
+      auto_continue:
+        description: "Start another run automatically while strings remain (max 20 chained runs)"
+        type: boolean
+        default: true
+      chain:
+        description: "Internal counter for chained runs"
+        type: string
+        default: "0"
+  push:
+    branches: [main, master]
+    paths:
+      - "game/**/*.rpy"
+      - "renpy-fa-translator.zip"
+      - "!game/tl/**"
+      - "config/glossary.json"
+      - "config/config.json"
+
+# Least privilege: push the translation branch, open/update the PR, re-dispatch this workflow.
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: translate-persian
+  cancel-in-progress: false
+
+env:
+  TL_BRANCH: translation/persian
+
+jobs:
+  translate:
+    # Never react to our own pushes (GITHUB_TOKEN pushes do not trigger workflows anyway).
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4.2.2
+        with:
+          fetch-depth: 0
+
+      - name: Extract project from renpy-fa-translator.zip (existing files are never overwritten)
+        run: |
+          test -f renpy-fa-translator.zip || { echo "renpy-fa-translator.zip not found in repo root"; exit 1; }
+          rm -rf /tmp/_proj && mkdir /tmp/_proj
+          unzip -q renpy-fa-translator.zip -d /tmp/_proj
+          SRC=$(find /tmp/_proj -maxdepth 2 -type d -name tools -printf '%h\n' | head -n1)
+          rm -rf "$SRC/.github"
+          cp -rn "$SRC"/. .
+
+      - name: Restore previous translation state (cache + generated files)
+        run: |
+          git fetch origin "$TL_BRANCH" || true
+          if git rev-parse --verify -q "origin/$TL_BRANCH" >/dev/null; then
+            AHEAD=$(git rev-list --count "HEAD..origin/$TL_BRANCH")
+            if [ "$AHEAD" -gt 0 ]; then
+              git checkout "origin/$TL_BRANCH" -- translations 2>/dev/null || true
+              git checkout "origin/$TL_BRANCH" -- game/tl 2>/dev/null || true
+            fi
+          fi
+
+      - uses: actions/setup-python@v5.3.0
+        with:
+          python-version: "3.11"
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests
+
+      - name: Plan (extract and count strings that need the model)
+        id: plan
+        env:
+          FORCE: ${{ inputs.force }}
+          RETRY: ${{ inputs.retry_failed }}
+          ONLY: ${{ inputs.only_failed }}
+        run: |
+          FLAGS=""
+          [ "$FORCE" = "true" ] && FLAGS="$FLAGS --force"
+          [ "$RETRY" = "true" ] && FLAGS="$FLAGS --retry-failed"
+          [ "$ONLY" = "true" ] && FLAGS="$FLAGS --only-failed"
+          echo "FLAGS=$FLAGS" >> "$GITHUB_ENV"
+          python -m tools.run plan $FLAGS
+
+      - name: Install llama.cpp bindings (CPU build)
+        if: steps.plan.outputs.pending != '0'
+        run: pip install --no-cache-dir -r requirements.txt
+
+      - name: Restore model cache
+        if: steps.plan.outputs.pending != '0'
+        uses: actions/cache@v4.2.0
+        with:
+          path: models
+          key: model-${{ steps.plan.outputs.model_key }}
+
+      - name: Download model
+        if: steps.plan.outputs.pending != '0'
+        run: python -m tools.run fetch-model
+
+      - name: Translate
+        id: run
+        run: python -m tools.run translate $FLAGS --max-runtime-minutes 300
+
+      - name: Validate generated files
+        run: python -m tools.run validate
+
+      - name: Commit to translation branch and open/update Pull Request
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$TL_BRANCH"
+          git add -A game/tl translations
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git commit -m "Persian translation update (automated)"
+          git push --force origin "$TL_BRANCH"
+          N=$(gh pr list --head "$TL_BRANCH" --state open --json number --jq 'length')
+          if [ "$N" = "0" ]; then
+            gh pr create --base "$DEFAULT_BRANCH" --head "$TL_BRANCH" \
+              --title "Persian translation (automated)" --body-file translations/reports/report.md
+          else
+            gh pr edit "$TL_BRANCH" --body-file translations/reports/report.md
+          fi
+
+      - name: Continue automatically while work remains
+        if: ${{ !cancelled() && steps.run.outputs.pending_remaining != '0' && steps.run.outputs.progress_made == 'true' && (github.event_name == 'push' || inputs.auto_continue) }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHAIN: ${{ inputs.chain || '0' }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          if [ "$CHAIN" -lt 20 ]; then
+            gh workflow run translate.yml --ref "$DEFAULT_BRANCH" -f chain=$((CHAIN + 1))
+          else
+            echo "Chain limit reached; run the workflow manually to continue."
+          fi

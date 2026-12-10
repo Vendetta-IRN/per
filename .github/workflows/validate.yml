@@ -1,0 +1,35 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - name: Extract project from renpy-fa-translator.zip (existing files are never overwritten)
+        run: |
+          test -f renpy-fa-translator.zip || { echo "renpy-fa-translator.zip not found in repo root"; exit 1; }
+          rm -rf /tmp/_proj && mkdir /tmp/_proj
+          unzip -q renpy-fa-translator.zip -d /tmp/_proj
+          SRC=$(find /tmp/_proj -maxdepth 2 -type d -name tools -printf '%h\n' | head -n1)
+          rm -rf "$SRC/.github"
+          cp -rn "$SRC"/. .
+
+      - uses: actions/setup-python@v5.3.0
+        with:
+          python-version: "3.11"
+      - name: Syntax check
+        run: python -m compileall -q tools tests
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Validate existing translation files against game source
+        run: python -m tools.run validate
