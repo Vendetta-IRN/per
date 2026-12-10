@@ -1,0 +1,573 @@
+{
+  "files_scanned": 48,
+  "strings_extracted": 1775,
+  "unique_strings": 1556,
+  "translated_ok_this_run": 1545,
+  "failed_this_run": 4,
+  "failed_total": 4,
+  "validation_rejected_attempts": 55,
+  "cache_hits": 0,
+  "approved_used": 0,
+  "glossary_direct": 0,
+  "skipped_no_text": 7,
+  "pending": 0,
+  "translation_seconds": 10946.480003595352,
+  "model": "qwen2.5-7b-instruct-q4_k_m",
+  "prompt_version": "1",
+  "files_with_errors": [],
+  "needs_review": [
+    {
+      "file": "anna/anna_fsm.rpy",
+      "line": 3,
+      "reason": "string_in_code_context:python",
+      "snippet": "sex speed"
+    },
+    {
+      "file": "anna/anna_fsm.rpy",
+      "line": 4,
+      "reason": "string_in_code_context:python",
+      "snippet": "awesomo lured"
+    },
+    {
+      "file": "annie/annie_fsm.rpy",
+      "line": 3,
+      "reason": "string_in_code_context:python",
+      "snippet": "sex speed"
+    },
+    {
+      "file": "anon/fsm.rpy",
+      "line": 382,
+      "reason": "string_in_code_context:python",
+      "snippet": "dad question"
+    },
+    {
+      "file": "anon/fsm.rpy",
+      "line": 391,
+      "reason": "string_in_code_context:python",
+      "snippet": "bad guys question"
+    },
+    {
+      "file": "anon/fsm.rpy",
+      "line": 403,
+      "reason": "string_in_code_context:python",
+      "snippet": "game.timer._game_day + 3"
+    },
+    {
+      "file": "anon/fsm.rpy",
+      "line": 426,
+      "reason": "string_in_code_context:python",
+      "snippet": "game.timer._game_day + 4"
+    },
+    {
+      "file": "anon/fsm.rpy",
+      "line": 454,
+      "reason": "string_in_code_context:python",
+      "snippet": "game.timer._game_day + 5"
+    },
+    {
+      "file": "anon/fsm.rpy",
+      "line": 477,
+      "reason": "string_in_code_context:python",
+      "snippet": "game.timer._game_day + 4"
+    },
+    {
+      "file": "aqua/aqua_fsm.rpy",
+      "line": 3,
+      "reason": "string_in_code_context:python",
+      "snippet": "sex speed"
+    },
+    {
+      "file": "aqua/aqua_fsm.rpy",
+      "line": 4,
+      "reason": "string_in_code_context:python",
+      "snippet": "tomb search"
+    },
+    {
+      "file": "aqua/aqua_fsm.rpy",
+      "line": 5,
+      "reason": "string_in_code_context:python",
+      "snippet": "bell search"
+    },
+    {
+      "file": "aqua/aqua_fsm.rpy",
+      "line": 6,
+      "reason": "string_in_code_context:python",
+      "snippet": "altar search"
+    },
+    {
+      "file": "aqua/aqua_fsm.rpy",
+      "line": 7,
+      "reason": "string_in_code_context:python",
+      "snippet": "altar pass"
+    },
+    {
+      "file": "aqua/aqua_fsm.rpy",
+      "line": 8,
+      "reason": "string_in_code_context:python",
+      "snippet": "treasure search"
+    },
+    {
+      "file": "aqua/aqua_fsm.rpy",
+      "line": 9,
+      "reason": "string_in_code_context:python",
+      "snippet": "treasure pass"
+    },
+    {
+      "file": "aqua/aqua_fsm.rpy",
+      "line": 10,
+      "reason": "string_in_code_context:python",
+      "snippet": "squid pass"
+    },
+    {
+      "file": "aqua/aqua_fsm.rpy",
+      "line": 11,
+      "reason": "string_in_code_context:python",
+      "snippet": "maze pass"
+    },
+    {
+      "file": "aqua/aqua_fsm.rpy",
+      "line": 12,
+      "reason": "string_in_code_context:python",
+      "snippet": "seasucc available"
+    },
+    {
+      "file": "aqua/aqua_fsm.rpy",
+      "line": 64,
+      "reason": "string_in_code_context:python",
+      "snippet": "tomb search"
+    },
+    {
+      "file": "aqua/aqua_fsm.rpy",
+      "line": 67,
+      "reason": "string_in_code_context:python",
+      "snippet": "bell search"
+    },
+    {
+      "file": "aqua/aqua_fsm.rpy",
+      "line": 70,
+      "reason": "string_in_code_context:python",
+      "snippet": "altar search"
+    },
+    {
+      "file": "aqua/aqua_fsm.rpy",
+      "line": 73,
+      "reason": "string_in_code_context:python",
+      "snippet": "treasure search"
+    },
+    {
+      "file": "aqua/aqua_fsm.rpy",
+      "line": 74,
+      "reason": "string_in_code_context:python",
+      "snippet": "altar pass"
+    },
+    {
+      "file": "aqua/aqua_fsm.rpy",
+      "line": 78,
+      "reason": "string_in_code_context:python",
+      "snippet": "treasure pass"
+    },
+    {
+      "file": "aqua/aqua_fsm.rpy",
+      "line": 84,
+      "reason": "string_in_code_context:python",
+      "snippet": "squid pass"
+    },
+    {
+      "file": "aqua/aqua_fsm.rpy",
+      "line": 88,
+      "reason": "string_in_code_context:python",
+      "snippet": "maze pass"
+    },
+    {
+      "file": "aqua/aqua_fsm.rpy",
+      "line": 96,
+      "reason": "string_in_code_context:python",
+      "snippet": "seasucc available"
+    },
+    {
+      "file": "aqua/button_dialogues.rpy",
+      "line": 336,
+      "reason": "string_in_code_context:script",
+      "snippet": "sex speed"
+    },
+    {
+      "file": "aqua/button_dialogues.rpy",
+      "line": 343,
+      "reason": "string_in_code_context:script",
+      "snippet": "sex speed"
+    },
+    {
+      "file": "aqua/button_dialogues.rpy",
+      "line": 348,
+      "reason": "string_in_code_context:script",
+      "snippet": "sex speed"
+    },
+    {
+      "file": "becca/becca_fsm.rpy",
+      "line": 8,
+      "reason": "string_in_code_context:python",
+      "snippet": "sex speed"
+    },
+    {
+      "file": "becca/becca_fsm.rpy",
+      "line": 9,
+      "reason": "string_in_code_context:python",
+      "snippet": "becca beach sex"
+    },
+    {
+      "file": "becca/becca_fsm.rpy",
+      "line": 30,
+      "reason": "string_in_code_context:python",
+      "snippet": "I wonder what Becca does at home? Maybe I'll visit her some time."
+    },
+    {
+      "file": "becca/becca_fsm.rpy",
+      "line": 31,
+      "reason": "string_in_code_context:python",
+      "snippet": "Tina says Becca spends a lot of time in her room, do I dare poke my head in?"
+    },
+    {
+      "file": "becca/becca_fsm.rpy",
+      "line": 52,
+      "reason": "string_in_code_context:python",
+      "snippet": "becca beach sex"
+    },
+    {
+      "file": "becca/scene/sex_bedroom.rpy",
+      "line": 165,
+      "reason": "string_in_code_context:python",
+      "snippet": "sex speed"
+    },
+    {
+      "file": "becca/scene/sex_bedroom.rpy",
+      "line": 205,
+      "reason": "string_in_code_context:script",
+      "snippet": "sex speed"
+    },
+    {
+      "file": "becca/scene/sex_bedroom.rpy",
+      "line": 230,
+      "reason": "string_in_code_context:screen",
+      "snippet": "sex speed"
+    },
+    {
+      "file": "becca/scene/sex_bedroom.rpy",
+      "line": 231,
+      "reason": "string_in_code_context:screen",
+      "snippet": "sex speed"
+    },
+    {
+      "file": "becca/scene/sex_bedroom.rpy",
+      "line": 233,
+      "reason": "string_in_code_context:screen",
+      "snippet": "sex speed"
+    },
+    {
+      "file": "becca/scene/sex_bedroom.rpy",
+      "line": 235,
+      "reason": "string_in_code_context:screen",
+      "snippet": "sex speed"
+    },
+    {
+      "file": "becca/scene/sex_bedroom.rpy",
+      "line": 236,
+      "reason": "string_in_code_context:screen",
+      "snippet": "sex speed"
+    },
+    {
+      "file": "becca/scene/sex_bedroom.rpy",
+      "line": 238,
+      "reason": "string_in_code_context:screen",
+      "snippet": "sex speed"
+    },
+    {
+      "file": "beth/button.rpy",
+      "line": 4,
+      "reason": "string_in_code_context:menu",
+      "snippet": "buy donuts"
+    },
+    {
+      "file": "beth/button.rpy",
+      "line": 7,
+      "reason": "string_in_code_context:menu",
+      "snippet": "buy donuts"
+    },
+    {
+      "file": "bissette/bissette_fsm.rpy",
+      "line": 5,
+      "reason": "string_in_code_context:python",
+      "snippet": "sex speed"
+    },
+    {
+      "file": "bissette/bissette_fsm.rpy",
+      "line": 6,
+      "reason": "string_in_code_context:python",
+      "snippet": "office first visit"
+    },
+    {
+      "file": "bissette/bissette_fsm.rpy",
+      "line": 7,
+      "reason": "string_in_code_context:python",
+      "snippet": "printer fix fail"
+    },
+    {
+      "file": "bissette/bissette_fsm.rpy",
+      "line": 8,
+      "reason": "string_in_code_context:python",
+      "snippet": "judith return dictionary"
+    },
+    {
+      "file": "bissette/bissette_fsm.rpy",
+      "line": 9,
+      "reason": "string_in_code_context:python",
+      "snippet": "dexters book search"
+    },
+    {
+      "file": "bissette/bissette_fsm.rpy",
+      "line": 10,
+      "reason": "string_in_code_context:python",
+      "snippet": "eriks book search"
+    },
+    {
+      "file": "bissette/bissette_fsm.rpy",
+      "line": 11,
+      "reason": "string_in_code_context:python",
+      "snippet": "martinez book search"
+    },
+    {
+      "file": "bissette/bissette_fsm.rpy",
+      "line": 12,
+      "reason": "string_in_code_context:python",
+      "snippet": "mia book feedback"
+    },
+    {
+      "file": "bissette/bissette_fsm.rpy",
+      "line": 13,
+      "reason": "string_in_code_context:python",
+      "snippet": "meet in office"
+    },
+    {
+      "file": "bissette/bissette_fsm.rpy",
+      "line": 14,
+      "reason": "string_in_code_context:python",
+      "snippet": "night visit"
+    },
+    {
+      "file": "bissette/bissette_fsm.rpy",
+      "line": 15,
+      "reason": "string_in_code_context:python",
+      "snippet": "change angle"
+    },
+    {
+      "file": "bissette/bissette_fsm.rpy",
+      "line": 117,
+      "reason": "string_in_code_context:python",
+      "snippet": "judith return dictionary"
+    },
+    {
+      "file": "bissette/bissette_fsm.rpy",
+      "line": 120,
+      "reason": "string_in_code_context:python",
+      "snippet": "printer fix fail"
+    },
+    {
+      "file": "bissette/bissette_fsm.rpy",
+      "line": 128,
+      "reason": "string_in_code_context:python",
+      "snippet": "dexters book search"
+    },
+    {
+      "file": "bissette/bissette_fsm.rpy",
+      "line": 131,
+      "reason": "string_in_code_context:python",
+      "snippet": "eriks book search"
+    },
+    {
+      "file": "bissette/bissette_fsm.rpy",
+      "line": 134,
+      "reason": "string_in_code_context:python",
+      "snippet": "martinez book search"
+    },
+    {
+      "file": "bissette/bissette_fsm.rpy",
+      "line": 137,
+      "reason": "string_in_code_context:python",
+      "snippet": "eriks book search"
+    },
+    {
+      "file": "bissette/bissette_fsm.rpy",
+      "line": 140,
+      "reason": "string_in_code_context:python",
+      "snippet": "martinez book search"
+    },
+    {
+      "file": "bissette/bissette_fsm.rpy",
+      "line": 143,
+      "reason": "string_in_code_context:python",
+      "snippet": "eriks book search"
+    },
+    {
+      "file": "bissette/bissette_fsm.rpy",
+      "line": 146,
+      "reason": "string_in_code_context:python",
+      "snippet": "dexters book search"
+    },
+    {
+      "file": "bissette/bissette_fsm.rpy",
+      "line": 149,
+      "reason": "string_in_code_context:python",
+      "snippet": "martinez book search"
+    },
+    {
+      "file": "bissette/bissette_fsm.rpy",
+      "line": 152,
+      "reason": "string_in_code_context:python",
+      "snippet": "martinez book search"
+    },
+    {
+      "file": "bissette/bissette_fsm.rpy",
+      "line": 155,
+      "reason": "string_in_code_context:python",
+      "snippet": "dexters book search"
+    },
+    {
+      "file": "bissette/bissette_fsm.rpy",
+      "line": 158,
+      "reason": "string_in_code_context:python",
+      "snippet": "martinez book search"
+    },
+    {
+      "file": "bissette/bissette_fsm.rpy",
+      "line": 161,
+      "reason": "string_in_code_context:python",
+      "snippet": "dexters book search"
+    },
+    {
+      "file": "bissette/bissette_fsm.rpy",
+      "line": 164,
+      "reason": "string_in_code_context:python",
+      "snippet": "eriks book search"
+    },
+    {
+      "file": "bissette/bissette_fsm.rpy",
+      "line": 167,
+      "reason": "string_in_code_context:python",
+      "snippet": "eriks book search"
+    },
+    {
+      "file": "bissette/bissette_fsm.rpy",
+      "line": 170,
+      "reason": "string_in_code_context:python",
+      "snippet": "dexters book search"
+    },
+    {
+      "file": "bissette/bissette_fsm.rpy",
+      "line": 173,
+      "reason": "string_in_code_context:python",
+      "snippet": "martinez book search"
+    },
+    {
+      "file": "bissette/bissette_fsm.rpy",
+      "line": 174,
+      "reason": "string_in_code_context:python",
+      "snippet": "eriks book search"
+    },
+    {
+      "file": "bissette/bissette_fsm.rpy",
+      "line": 175,
+      "reason": "string_in_code_context:python",
+      "snippet": "dexters book search"
+    },
+    {
+      "file": "bissette/bissette_fsm.rpy",
+      "line": 189,
+      "reason": "string_in_code_context:python",
+      "snippet": "mia book feedback"
+    },
+    {
+      "file": "bissette/bissette_fsm.rpy",
+      "line": 196,
+      "reason": "string_in_code_context:python",
+      "snippet": "meet in office"
+    },
+    {
+      "file": "bissette/bissette_fsm.rpy",
+      "line": 211,
+      "reason": "string_in_code_context:python",
+      "snippet": "night visit"
+    },
+    {
+      "file": "bissette/bissette_fsm.rpy",
+      "line": 214,
+      "reason": "string_in_code_context:python",
+      "snippet": "meet in office"
+    },
+    {
+      "file": "bissette/button.rpy",
+      "line": 33,
+      "reason": "string_in_code_context:menu",
+      "snippet": "night visit"
+    },
+    {
+      "file": "bissette/button.rpy",
+      "line": 35,
+      "reason": "string_in_code_context:script",
+      "snippet": "night visit"
+    },
+    {
+      "file": "bissette/office_button.rpy",
+      "line": 26,
+      "reason": "string_in_code_context:script",
+      "snippet": "night visit"
+    },
+    {
+      "file": "bubbles/bubbles_fsm.rpy",
+      "line": 8,
+      "reason": "string_in_code_context:python",
+      "snippet": "sex speed"
+    },
+    {
+      "file": "anon/fsm.rpy",
+      "line": 174,
+      "reason": "translation_failed:foreign_script",
+      "snippet": "The streets feel safe again, I guess the cop patrols paid off."
+    },
+    {
+      "file": "aqua/button_dialogues.rpy",
+      "line": 480,
+      "reason": "translation_failed:token_mismatch",
+      "snippet": "... Maybe they don't like {b}Aqua{/b}..."
+    },
+    {
+      "file": "bissette/button_dialogues.rpy",
+      "line": 253,
+      "reason": "translation_failed:token_mismatch",
+      "snippet": "Ah, crap. About that... {b}Miss Bissette{/b}, I can't seem to find my {b}French "
+    },
+    {
+      "file": "bridget/button_dialogues.rpy",
+      "line": 57,
+      "reason": "translation_failed:token_mismatch",
+      "snippet": "( Maybe {b}I should speak with that Muay Thai trainer at the Gym{/b}? )"
+    }
+  ],
+  "failures": [
+    {
+      "source": "The streets feel safe again, I guess the cop patrols paid off.",
+      "reason": "foreign_script"
+    },
+    {
+      "source": "... Maybe they don't like {b}Aqua{/b}...",
+      "reason": "token_mismatch"
+    },
+    {
+      "source": "Ah, crap. About that... {b}Miss Bissette{/b}, I can't seem to find my {b}French dictionary{/b}.",
+      "reason": "token_mismatch"
+    },
+    {
+      "source": "( Maybe {b}I should speak with that Muay Thai trainer at the Gym{/b}? )",
+      "reason": "token_mismatch"
+    }
+  ],
+  "notes": []
+}
